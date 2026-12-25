@@ -1,0 +1,46 @@
+{
+  "name": "folio-bookstore",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/scripts/dev.js",
+    "dev:client": "vite --host 0.0.0.0 --port 5173",
+    "dev:server": "node server/index.js",
+    "build": "NODE_ENV=production vite build",
+    "start": "node server/index.js",
+    "db:migrate": "node server/scripts/migrate.js up",
+    "db:migrate:down": "node server/scripts/migrate.js down",
+    "db:migrate:status": "node server/scripts/migrate.js status",
+    "seed:dev": "node server/scripts/seedDev.js",
+    "seed:catalog": "node server/scripts/seedCatalog.js",
+    "admin:provision": "node server/scripts/provisionAdmin.js",
+    "test": "node --test src/service.test.js",
+    "test:api": "node --test server/tests/api.test.js",
+    "test:e2e": "playwright test",
+    "test:all": "npm test && npm run test:api && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.2.8",
+    "@fontsource/newsreader": "^5.2.8",
+    "bcryptjs": "^2.4.3",
+    "connect-pg-simple": "^10.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "express-rate-limit": "^7.5.1",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.1",
+    "lucide-react": "^0.468.0",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.0",
+    "sequelize": "^6.37.8",
+    "umzug": "^3.8.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vite": "^6.0.0"
+  }
+}
