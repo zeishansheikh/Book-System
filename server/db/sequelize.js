@@ -13,6 +13,7 @@ export function createDatabase(config) {
   const ssl = buildSslConfig(config);
   const sequelize = new Sequelize(config.databaseUrl, {
     dialect: 'postgres',
+    dialectModule: pg,
     timezone: '+00:00',
     logging: false,
     dialectOptions: ssl ? { ssl } : {},

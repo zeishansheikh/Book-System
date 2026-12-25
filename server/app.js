@@ -51,7 +51,7 @@ export function createApp(config, { distDir = defaultDistDir, logger = console, 
     pool: pgPool,
     tableName: 'sessions',
     createTableIfMissing: false,
-    pruneSessionInterval: config.isTest ? false : 60 * 15,
+    pruneSessionInterval: config.isTest || Boolean(process.env.VERCEL) ? false : 60 * 15,
     errorLog: (err) => logger.error('[session:store]', err?.message || err),
   });
 
