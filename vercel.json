@@ -21,7 +21,7 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/((?!assets/|covers/|api/).*)",
+      "source": "/((?!assets/|covers/|api/|favicon\\.svg).*)",
       "destination": "/index.html"
     }
   ]
